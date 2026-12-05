@@ -1,0 +1,20 @@
+# Workspace root for the smith-registry monorepo. Not a package itself —
+# it only ties the member projects (tools/*, later libs/*, ...) into one
+# uv workspace with a shared lockfile. Members keep their own
+# pyproject.toml; sync everything with:
+#
+#   uv sync --all-packages
+#
+[project]
+name = "smith-registry-root"
+version = "0.1.0"
+description = "Workspace root for the smith registry monorepo"
+requires-python = ">= 3.11"
+
+dependencies = []
+
+[tool.uv.workspace]
+members = ["tools/*"]
+
+[tool.uv]
+package = false

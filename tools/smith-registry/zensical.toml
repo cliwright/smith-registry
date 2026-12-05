@@ -1,0 +1,6 @@
+[project]
+site_name = "smith-registry Documentation"
+
+nav = [
+  { "About" = "index.md" },
+]

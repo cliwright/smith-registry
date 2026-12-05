@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smith_registry"
+version = "0.1.0"
+description = "Tooling to manage the smith registry repo"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">= 3.11"
+
+authors = [{name = "Jesse Maitland", email = "jesse@cliwright.dev"}]
+maintainers = [{name = "Jesse Maitland", email = "jesse@cliwright.dev"}]
+
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smith_registry"]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.16.9",
+    "pytest>=9.1.1",
+    "ty>=0.0.85",
+    "pytest-cov>=7.0.0"
+]
+
+docs = [
+    "zensical>=0.0.68",
+    "mkdocstrings-python==2.0.9",
+]
+
+[project.scripts]
+smith-registry = "smith_registry.__main__:main"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+
+[tool.uv]
+package = true

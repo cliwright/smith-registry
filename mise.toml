@@ -1,0 +1,6 @@
+[tools]
+python = "3.13"
+uv = "latest"
+
+[env]
+_.path = "{{config_root}}/../project-smith/cliwright/bin"

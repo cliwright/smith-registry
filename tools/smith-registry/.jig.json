@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "template": "python/astral-pytest-zensical/tool",
+  "template_version": 1,
+  "tool": "jig 0.5.1",
+  "rendered_at": "2026-11-30T19:29:52Z",
+  "values": {
+    "AUTHOR": "Jesse Maitland",
+    "COMMAND_NAME": "smith-registry",
+    "DESCRIPTION": "Tooling to manage the smith registry repo",
+    "EMAIL": "jesse@cliwright.dev",
+    "LICENSE": "Apache-2.0",
+    "PROJECT_NAME": "smith-registry",
+    "PYTHON_PACKAGE": "smith_registry"
+  }
+}

@@ -1,0 +1,15 @@
+# >>> smith trust >>>
+.smith/trust/
+# <<< smith trust <<<
+
+.idea
+.venv
+__pycache__/
+*.pyc
+*.ingot
+*.ingot.sha256
+.env
+.DS_Store
+.ruff_cache
+.pytest_cache
+.mypy_cache
