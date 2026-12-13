@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+
+      - name: Install smith
+        run: go install github.com/cliwright/smith/cmd/smith@latest
+
+      - name: Validate the type tree
+        run: smith smelt --all --validate
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Lint and test the registry tool
+        run: |
+          uv run --project tools/smith-registry ruff check tools/smith-registry/src tools/smith-registry/tests
+          uv run --project tools/smith-registry ty check tools/smith-registry/src
+          uv run --project tools/smith-registry pytest tools/smith-registry/tests

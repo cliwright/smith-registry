@@ -1,0 +1,55 @@
+{
+  "name": "go/std/tool",
+  "version": 1,
+  "description": "Go CLI tool on the standard toolchain (BYOT: go on PATH)",
+
+  "capabilities": ["buildable", "testable", "lintable", "formattable"],
+
+  "tools": [
+    {
+      "name": "go",
+      "command": "go version",
+      "version_pattern": "version go(\\S+)"
+    }
+  ],
+
+  "working_dir": "project",
+
+  "params": {
+    "binary": {
+      "default": "",
+      "description": "Command name under cmd/ to compile; empty = compile-check only (go build ./...)"
+    },
+    "dest": {
+      "default": "bin",
+      "description": "Output dir for the binary — project-relative or absolute; set {{.SMITH_REPO_ROOT}} in the manifest for repo-root"
+    }
+  },
+
+  "targets": {
+    "build": {
+      "description": "compile all packages, or cmd/<binary> into <dest>/",
+      "steps": ["{{if .binary}}mkdir -p {{.dest}} && go build -o {{.dest}}/{{.binary}} ./cmd/{{.binary}}{{else}}go build ./...{{end}}"],
+      "inputs": ["**/*.go", "go.mod", "go.sum"]
+    },
+    "test": {
+      "description": "run the full test suite",
+      "steps": ["go test ./..."],
+      "inputs": ["**/*.go", "go.mod", "go.sum"]
+    },
+    "lint": {
+      "description": "vet and gofmt check without modifying files",
+      "steps": ["go vet ./...", "test -z \"$(gofmt -l .)\""],
+      "inputs": ["**/*.go", "go.mod", "go.sum"]
+    },
+    "format": {
+      "description": "rewrite all files with gofmt",
+      "steps": ["gofmt -w ."],
+      "inputs": ["**/*.go", "go.mod", "go.sum"]
+    }
+  },
+
+  "depends_on": {
+    "build": ["lint", "test"]
+  }
+}

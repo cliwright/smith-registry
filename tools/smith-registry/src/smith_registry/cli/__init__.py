@@ -2,9 +2,9 @@ from argparse import ArgumentParser, Namespace
 from importlib import metadata
 from types import ModuleType
 
-from . import example
+from . import index, publish, push, release
 
-COMMANDS = [example]
+COMMANDS = [index, publish, push, release]
 
 
 def commands() -> list[ModuleType]:
@@ -12,7 +12,7 @@ def commands() -> list[ModuleType]:
 
 
 def parse_args() -> Namespace:
-    parser = ArgumentParser()
+    parser = ArgumentParser(prog="smith-registry")
     parser.add_argument(
         "-v",
         "--version",

@@ -1,0 +1,60 @@
+{
+  "name": "docker/compose/image",
+  "version": 1,
+  "description": "OCI image built from a Dockerfile and run as a compose stack, parameterized through compose.yaml (docker compose build/up/down)",
+
+  "capabilities": ["buildable", "packageable"],
+
+  "tools": [
+    {
+      "name": "docker",
+      "version_pattern": "Docker version ([^,]+)"
+    }
+  ],
+
+  "working_dir": "project",
+
+  "params": {
+    "registry": {
+      "default": "localhost:5000",
+      "description": "registry prefix for the image tag, no trailing slash; exported to steps as REGISTRY (compose.yaml interpolates it)"
+    },
+    "image": {
+      "default": "app",
+      "description": "image name; exported to steps as IMAGE (compose.yaml interpolates it)"
+    },
+    "tag": {
+      "default": "dev",
+      "description": "image tag; exported to steps as TAG (compose.yaml interpolates it) — set it in smith.yml params or override per project"
+    }
+  },
+
+  "environment": {
+    "REGISTRY": "{{.registry}}",
+    "IMAGE": "{{.image}}",
+    "TAG": "{{.tag}}"
+  },
+
+  "targets": {
+    "build": {
+      "description": "Build the image with docker compose build",
+      "steps": ["docker compose build"]
+    },
+    "push": {
+      "description": "Push the image with docker compose push",
+      "steps": ["docker compose push"]
+    },
+    "up": {
+      "description": "Start the stack; merges compose.$SMITH_ENV.yaml when an env is set",
+      "steps": ["COMPOSE_FILE=\"compose.yaml${SMITH_ENV:+:compose.$SMITH_ENV.yaml}\" docker compose up --build"]
+    },
+    "down": {
+      "description": "Stop the stack; merges compose.$SMITH_ENV.yaml when an env is set",
+      "steps": ["COMPOSE_FILE=\"compose.yaml${SMITH_ENV:+:compose.$SMITH_ENV.yaml}\" docker compose down"]
+    },
+    "show": {
+      "description": "Print the fully-qualified image reference",
+      "steps": ["echo '{{.registry}}/{{.image}}:{{.tag}}'"]
+    }
+  }
+}

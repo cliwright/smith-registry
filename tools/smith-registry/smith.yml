@@ -1,0 +1,8 @@
+# smith.yml — Smith project manifest.
+version: 1
+
+name: smith-registry
+
+description: Registry tooling — releases, index rebuild, R2 push for the public type registry
+
+type: python/astral-pytest-zensical/tool@1

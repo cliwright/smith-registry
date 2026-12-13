@@ -8,8 +8,14 @@ __pycache__/
 *.pyc
 *.ingot
 *.ingot.sha256
+*.metadata.json
+/registry.json
 .env
 .DS_Store
 .ruff_cache
 .pytest_cache
 .mypy_cache
+
+# >>> smith cache >>>
+.smith/cache/
+# <<< smith cache <<<

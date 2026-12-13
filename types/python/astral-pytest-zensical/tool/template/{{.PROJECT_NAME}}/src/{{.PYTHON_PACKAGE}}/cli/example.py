@@ -1,6 +1,7 @@
 from argparse import Namespace, RawDescriptionHelpFormatter
 from typing import Any
 
+
 cmd_help = "Help for command"
 cmd_description = """
 More help description here
@@ -23,7 +24,6 @@ def configure_parser(subparser: Any) -> None:
         required=False,
         default="",
     )
-
 
 def entrypoint(cliargs: Namespace) -> int:
     print("example entrypoint")

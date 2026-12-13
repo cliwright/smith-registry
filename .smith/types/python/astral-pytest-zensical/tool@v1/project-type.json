@@ -1,0 +1,85 @@
+{
+  "name": "python/astral-pytest-zensical/tool",
+  "version": 1,
+  "description": "A python CLI project using astral, pytest and zensical",
+  "capabilities": [
+    "buildable",
+    "testable",
+    "lintable",
+    "formattable",
+    "packageable"
+  ],
+  "tools": [
+    {
+      "name": "python",
+      "version_pattern": "Python (\\S+)"
+    },
+    {
+      "name": "uv",
+      "version_pattern": "^uv (\\S+)"
+    },
+    {
+      "name": "zensical",
+      "version_pattern": "(\\d+\\.\\d+\\.\\d+)"
+    }
+  ],
+  "working_dir": "project",
+  "params": {
+    "config_path": {
+      "default": "pyproject.toml",
+      "description": "ruff/ty/pytest config location"
+    }
+  },
+  "targets": {
+    "setup": {
+      "description": "Create the venv and install dependencies including dev extras",
+      "steps": [
+        "uv venv --clear",
+        "uv sync --extra dev"
+      ],
+      "inputs": ["pyproject.toml", "uv.lock"]
+    },
+    "lint": {
+      "description": "Check formatting and lint without modifying files",
+      "steps": [
+        "uv run ruff format --check --diff --config '{{.config_path}}' src tests",
+        "uv run ruff check --config '{{.config_path}}' src tests --no-fix"
+      ],
+      "inputs": ["src/**/*.py", "tests/**/*.py", "pyproject.toml"]
+    },
+    "format": {
+      "description": "Apply ruff formatting and safe lint fixes in place",
+      "steps": [
+        "uv run ruff format --config '{{.config_path}}' src tests",
+        "uv run ruff check --config '{{.config_path}}' src tests --fix"
+      ],
+      "inputs": ["src/**/*.py", "tests/**/*.py", "pyproject.toml"]
+    },
+    "test": {
+      "description": "Run pytest with doctests, coverage, and junit output",
+      "steps": [
+        "uv run pytest -c '{{.config_path}}' -vv --doctest-modules --cov=src --cov-report=html --cov-report=term-missing --junitxml=test-results/junit.xml src tests"
+      ],
+      "inputs": ["src/**/*.py", "tests/**/*.py", "pyproject.toml", "uv.lock"]
+    },
+    "build": {
+      "description": "Build source and wheel distributions with uv build",
+      "steps": [
+        "uv build"
+      ],
+      "inputs": ["src/**/*.py", "pyproject.toml", "uv.lock"]
+    },
+    "clean": {
+      "description": "Remove build artifacts and the virtualenv",
+      "steps": [
+        "rm -rf dist .venv"
+      ]
+    },
+    "show": {
+      "description": "Print the configured ruff/ty/pytest config path",
+      "steps": [
+        "echo '{{.config_path}}'"
+      ]
+    }
+  }
+}

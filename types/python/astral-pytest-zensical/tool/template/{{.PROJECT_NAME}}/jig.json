@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "variables": {
+    "PROJECT_NAME": {
+      "default": "my-project",
+      "prompt": "Project name",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "PYTHON_PACKAGE": {
+      "default": "my_package",
+      "prompt": "Name of python package under src/",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "DESCRIPTION": {
+      "default": "A python cli tool",
+      "prompt": "A short 1 sentence description"
+    },
+    "AUTHOR": {
+      "default": "John Doe",
+      "prompt": "The package author first and last name"
+    },
+    "EMAIL": {
+      "default": "john.doe@example.com",
+      "prompt": "The package author email address"
+    },
+    "COMMAND_NAME": {
+      "default": "my-command",
+      "prompt": "Name of the python script entrypoint for the cli"
+    }
+  }
+}

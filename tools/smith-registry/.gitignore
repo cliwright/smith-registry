@@ -18,6 +18,7 @@ dist/
 .coverage.*
 htmlcov/
 coverage.xml
+test-results/
 
 # Type checkers
 .mypy_cache/

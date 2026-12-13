@@ -1,0 +1,39 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Every merge runs the same loop; the release existence check (not a tree
+# diff) decides what to publish. One publish at a time.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write # create releases and upload assets
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+
+      - name: Install smith
+        run: go install github.com/cliwright/smith/cmd/smith@latest
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Publish (smelt, release, rebuild index, push to R2)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: uv run --project tools/smith-registry smith-registry publish

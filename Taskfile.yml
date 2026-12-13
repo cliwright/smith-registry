@@ -1,0 +1,43 @@
+version: "3"
+
+tasks:
+  smelt:
+    desc: Re-pack every type in types/ onto the artifact shelf (smith smelt --all)
+    cmds:
+      - smith smelt --all
+
+  smelt:validate:
+    desc: Validate every type without writing shelf artifacts
+    cmds:
+      - smith smelt --all --validate
+
+  release:
+    desc: Create/skip GitHub releases for smelted types (PyPI semantics)
+    cmds:
+      - uv run --project tools/smith-registry smith-registry release {{.CLI_ARGS}}
+
+  index:
+    desc: Rebuild registry.json from the GitHub releases' metadata capsules
+    cmds:
+      - uv run --project tools/smith-registry smith-registry index {{.CLI_ARGS}}
+
+  publish:
+    desc: Full publish — smelt, release, rebuild the index, push to R2
+    cmds:
+      - uv run --project tools/smith-registry smith-registry publish {{.CLI_ARGS}}
+
+  publish:dry-run:
+    desc: Print the publish plan without touching GitHub or R2
+    cmds:
+      - uv run --project tools/smith-registry smith-registry publish --dry-run
+
+  test:
+    desc: Run the registry tool's test suite
+    cmds:
+      - uv run --project tools/smith-registry pytest tools/smith-registry/tests
+
+  lint:
+    desc: Lint and type-check the registry tool
+    cmds:
+      - uv run --project tools/smith-registry ruff check tools/smith-registry/src tools/smith-registry/tests
+      - uv run --project tools/smith-registry ty check tools/smith-registry/src

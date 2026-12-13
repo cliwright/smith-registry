@@ -1,4 +1,9 @@
 {
   "version": 1,
-  "types": {}
+  "types": {
+    "python/astral-pytest-zensical/tool@1": {
+      "registry": "local",
+      "hash": "sha256:9dfcf0108b136842ac719d98e8ea64f0b2ba8f0b275c777bad84e99f429f5087"
+    }
+  }
 }

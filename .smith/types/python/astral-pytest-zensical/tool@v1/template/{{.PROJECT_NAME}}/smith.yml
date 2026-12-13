@@ -1,0 +1,7 @@
+# smith.yml — Smith project manifest.
+version: 1
+
+name: {{.PROJECT_NAME}}
+
+
+type: python/astral-pytest-zensical/tool@1
