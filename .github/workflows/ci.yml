@@ -25,6 +25,6 @@ jobs:
 
       - name: Lint and test the registry tool
         run: |
-          uv run --project tools/smith-registry ruff check tools/smith-registry/src tools/smith-registry/tests
-          uv run --project tools/smith-registry ty check tools/smith-registry/src
-          uv run --project tools/smith-registry pytest tools/smith-registry/tests
+          uv run --extra dev --project tools/smith-registry ruff check tools/smith-registry/src tools/smith-registry/tests
+          uv run --extra dev --project tools/smith-registry ty check tools/smith-registry/src
+          uv run --extra dev --project tools/smith-registry pytest tools/smith-registry/tests

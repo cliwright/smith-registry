@@ -32,8 +32,8 @@ jobs:
       - name: Publish (smelt, release, rebuild index, push to R2)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: uv run --project tools/smith-registry smith-registry publish

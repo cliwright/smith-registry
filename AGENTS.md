@@ -27,22 +27,21 @@ semantics). Remote: `git@github-cliwright:cliwright/smith-registry.git`.
 
 ## Next steps (recorded 2026-12-13)
 
-1. **Publish smith itself** (Jesse, in progress): `cliwright/smith` on
-   GitHub is an EMPTY repo and the dev monorepo's remote
-   (`cliwright/ingot-registry`) 404s. An actual smith release must exist so
-   `go install github.com/cliwright/smith/cmd/smith@latest` works — both
-   workflows here (`ci.yml`, `publish.yml`) install smith that way, and CI
-   fails until then. The smith pushed must include the PyPI-model smelt
-   (`--type`/`--all`, metadata capsules).
-2. **Configure R2 in GitHub**: secrets `R2_ACCESS_KEY_ID`,
-   `R2_SECRET_ACCESS_KEY`; vars `R2_BUCKET`, `R2_ACCOUNT_ID`. (Bucket name
-   unverified — confirm what backs `smith.registry.cliwright.dev`.)
-3. **First real publish** (after 1+2): creates the three `v1` releases
-   (`docker/compose/image`, `go/std/tool`,
-   `python/astral-pytest-zensical/tool`) and pushes the index live. Local
-   path: `export GITHUB_TOKEN=$(gh auth token) R2_BUCKET=… R2_ACCOUNT_ID=…
-   R2_ACCESS_KEY_ID=… R2_SECRET_ACCESS_KEY=… && task publish`, or push to
-   main and let `publish.yml` run.
+1. ~~**Publish smith itself**~~ DONE (2026-12-13): cliwright/smith is live
+   with release v0.1.0; both workflows `go install
+   github.com/cliwright/smith/cmd/smith@latest`.
+2. ~~**Configure R2 in GitHub**~~ DONE (2026-12-13): all four values are
+   repo SECRETS (repo is public — no variables): `R2_ACCESS_KEY_ID`,
+   `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_ACCOUNT_ID`; `publish.yml` reads
+   them all from `secrets.*`.
+3. **First real publish** (ran 2026-12-13, partially): the three `v1`
+   releases were created on GitHub (docker-compose-image, go-std-tool,
+   python-astral-pytest-zensical-tool) and the index built — only the R2
+   push failed (workflow read `vars.R2_*` instead of secrets; fixed).
+   Re-running `publish.yml` is safe: releases skip on same hash, index
+   rebuilds, push retried. Do that after the fix lands on main.
+   ALSO: `ci.yml`'s uv commands needed `--extra dev` (fresh checkouts don't
+   have the dev extra synced) — fixed in the same pass, root Taskfile too.
 4. **Smith-side URL fix** (separate repo, with item 1): `smith init`'s
    seeded index URL and the sync-side docs still say
    `registry.cliwright.dev` — update to `smith.registry.cliwright.dev`.

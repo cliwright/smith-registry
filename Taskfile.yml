@@ -34,10 +34,10 @@ tasks:
   test:
     desc: Run the registry tool's test suite
     cmds:
-      - uv run --project tools/smith-registry pytest tools/smith-registry/tests
+      - uv run --extra dev --project tools/smith-registry pytest tools/smith-registry/tests
 
   lint:
     desc: Lint and type-check the registry tool
     cmds:
-      - uv run --project tools/smith-registry ruff check tools/smith-registry/src tools/smith-registry/tests
-      - uv run --project tools/smith-registry ty check tools/smith-registry/src
+      - uv run --extra dev --project tools/smith-registry ruff check tools/smith-registry/src tools/smith-registry/tests
+      - uv run --extra dev --project tools/smith-registry ty check tools/smith-registry/src
