@@ -29,6 +29,8 @@ def push_command(index_file: Path, bucket: str, endpoint: str) -> list[str]:
         f"s3://{bucket}/registry.json",
         "--endpoint-url",
         endpoint,
+        "--region",
+        "auto",
         "--content-type",
         "application/json",
         "--cache-control",
