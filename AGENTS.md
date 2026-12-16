@@ -45,16 +45,18 @@ semantics). Remote: `git@github-cliwright:cliwright/smith-registry.git`.
 5. **smith-project-types is retired** (Jesse, 2026-12-13): the old public
    type registry repo is gone; this repo is its replacement. Any lingering
    references in smith's docs/seed config should point here.
-6. **go/std/tool@2 is smelted but UNPUBLISHED** (2026-12-16): the type
-   gained a shipped jig template (`template/{{.PROJECT_NAME}}/` — cobra CLI
+6. ~~**go/std/tool@2 publish**~~ DONE (2026-12-16): the type gained a
+   shipped jig template (`template/{{.PROJECT_NAME}}/` — cobra CLI
    scaffold: cmd/ entrypoint + internal/cli command tree, pinned
    cobra v1.10.2 with go.sum, Taskfile/mise/README, smith.yml pinning
-   `go/std/tool@2` + `binary` param). Version bumped 1→2 because the ingot
-   hash changed (immutability rule). Dogfooded end to end: jig render → go
-   build/vet/test → `smith new go/std/tool` from the smelted ingot in a
-   fresh repo → `smith sync` → `smith widget test/build` green. Next
-   `task publish` (or the publish workflow) creates the `@v2` release and
-   adds it to the index — dry-run confirmed the plan.
+   `go/std/tool@2` + `binary` param); version bumped 1→2 per the
+   immutability rule. Dogfooded end to end before shipping (jig render →
+   go build/vet/test → `smith new` from the smelted ingot in a fresh repo
+   → `smith sync` → `smith widget test/build`). Published via the
+   workflow; the live index serves go/std/tool versions 1 and 2. One
+   publish-flow bug surfaced and was fixed: R2's S3 API rejects aws's
+   default regions — `push` now always sends `--region auto`
+   (r2.py + test_r2.py).
 7. **Browsing/search lives in SMITH, not here** (Jesse, 2026-12-13): listing
    available types (`smith types --available` / `smith search`, name /
    `--language` / `--flavor` / `--kind` filtering, the `.smith/cache/` TTL
