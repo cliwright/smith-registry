@@ -34,20 +34,34 @@ semantics). Remote: `git@github-cliwright:cliwright/smith-registry.git`.
    repo SECRETS (repo is public — no variables): `R2_ACCESS_KEY_ID`,
    `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_ACCOUNT_ID`; `publish.yml` reads
    them all from `secrets.*`.
-3. **First real publish** (ran 2026-12-13, partially): the three `v1`
-   releases were created on GitHub (docker-compose-image, go-std-tool,
-   python-astral-pytest-zensical-tool) and the index built — only the R2
-   push failed (workflow read `vars.R2_*` instead of secrets; fixed).
-   Re-running `publish.yml` is safe: releases skip on same hash, index
-   rebuilds, push retried. Do that after the fix lands on main.
-   ALSO: `ci.yml`'s uv commands needed `--extra dev` (fresh checkouts don't
-   have the dev extra synced) — fixed in the same pass, root Taskfile too.
-4. **Smith-side URL fix** (separate repo, with item 1): `smith init`'s
-   seeded index URL and the sync-side docs still say
-   `registry.cliwright.dev` — update to `smith.registry.cliwright.dev`.
+3. ~~**First real publish**~~ DONE (2026-12-13): the three `v1` releases
+   are live and `https://smith.registry.cliwright.dev/registry.json` serves
+   the index from R2. Release idempotency verified live (2026-12-16):
+   dry-run skips all `@1`s on same hash.
+4. ~~**Smith-side URL fix**~~ DONE for the init seed (verified 2026-12-16):
+   smith v0.1.0's `smith init` seeds
+   `https://smith.registry.cliwright.dev/registry.json`. The sync-side docs
+   sweep in the smith repo is unconfirmed but out of scope here.
 5. **smith-project-types is retired** (Jesse, 2026-12-13): the old public
    type registry repo is gone; this repo is its replacement. Any lingering
    references in smith's docs/seed config should point here.
+6. **go/std/tool@2 is smelted but UNPUBLISHED** (2026-12-16): the type
+   gained a shipped jig template (`template/{{.PROJECT_NAME}}/` — cobra CLI
+   scaffold: cmd/ entrypoint + internal/cli command tree, pinned
+   cobra v1.10.2 with go.sum, Taskfile/mise/README, smith.yml pinning
+   `go/std/tool@2` + `binary` param). Version bumped 1→2 because the ingot
+   hash changed (immutability rule). Dogfooded end to end: jig render → go
+   build/vet/test → `smith new go/std/tool` from the smelted ingot in a
+   fresh repo → `smith sync` → `smith widget test/build` green. Next
+   `task publish` (or the publish workflow) creates the `@v2` release and
+   adds it to the index — dry-run confirmed the plan.
+7. **Browsing/search lives in SMITH, not here** (Jesse, 2026-12-13): listing
+   available types (`smith types --available` / `smith search`, name /
+   `--language` / `--flavor` / `--kind` filtering, the `.smith/cache/` TTL
+   index cache) is slice 5 of new-registry.md and belongs to the smith CLI
+   consuming the index — do NOT add a browse/list command to the registry
+   tool. The index contract it consumes: `types.<name>.description` +
+   `versions.<N>.{sha256,url}`; filters derive from the 3-part name.
 
 ## Conventions
 

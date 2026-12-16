@@ -1,7 +1,7 @@
 {
   "name": "go/std/tool",
-  "version": 1,
-  "description": "Go CLI tool on the standard toolchain (BYOT: go on PATH)",
+  "version": 2,
+  "description": "Go CLI tool on the standard toolchain (BYOT: go on PATH); ships a cobra scaffold",
 
   "capabilities": ["buildable", "testable", "lintable", "formattable"],
 

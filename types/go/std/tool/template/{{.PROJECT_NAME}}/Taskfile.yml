@@ -1,0 +1,41 @@
+version: "3"
+
+tasks:
+  setup:
+    desc: Download the module dependencies
+    cmds:
+      - go mod download
+
+  fmt:
+    desc: Format all Go source files
+    cmds:
+      - gofmt -l -w .
+
+  lint:
+    desc: Vet the module for suspicious constructs
+    cmds:
+      - go vet ./...
+
+  test:
+    desc: Run the test suite
+    cmds:
+      - go test ./...
+
+  build:
+    desc: Build the CLI binary into bin/
+    summary: |
+      Compiles the {{.PROJECT_NAME}} command to bin/{{.PROJECT_NAME}}.
+      Stamp a version with:
+      go build -ldflags "-X {{.GO_MODULE}}/internal/cli.version=v1.2.3" -o bin/{{.PROJECT_NAME}} ./cmd/{{.PROJECT_NAME}}
+    cmds:
+      - go build -o bin/{{.PROJECT_NAME}} ./cmd/{{.PROJECT_NAME}}
+
+  run:
+    desc: Run the CLI with go run
+    cmds:
+      - go run ./cmd/{{.PROJECT_NAME}}
+
+  clean:
+    desc: Remove build output
+    cmds:
+      - rm -rf bin

@@ -1,0 +1,11 @@
+# smith.yml — Smith project manifest.
+version: 1
+
+name: {{.PROJECT_NAME}}
+
+description: {{.DESCRIPTION}}
+
+type: go/std/tool@2
+
+params:
+  binary: {{.PROJECT_NAME}}
